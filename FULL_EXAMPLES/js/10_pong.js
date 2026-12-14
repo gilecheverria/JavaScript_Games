@@ -246,6 +246,10 @@ class Game {
 
         this.scoreChime = document.createElement("audio");
         this.scoreChime.src = "../assets/audio/420512__jfrecords__vmax-bells.wav";
+
+        // Another method to add audio elements
+        this.bgMusic = new Audio("../assets/audio/Rain Over Kyoto Station - The Mini Vandals.mp3");
+        this.bgMusic.loop = true;
     }
 
     update(deltaTime) {
@@ -401,6 +405,7 @@ class Game {
             if (event.code == 'Space') {
                 if (!this.ball.inPlay) {
                     this.ball.serve();
+                    this.bgMusic.play();
                 }
             }
         });
